@@ -64,4 +64,13 @@ Insurance, trade memberships, review counts and accreditations are **not** publi
 
 ## Brand assets
 
-Logos, OG image and installation photography live in `public/brand` and `public/images`. Prefer real PVDEFEND job photos when they are available.
+Logos, OG image and installation photography live in `public/brand` and `public/images`.
+
+If you have the original PVDEFEND artwork (the attached print logo and real job photos), replace:
+
+- `public/brand/logo-full.webp` / `logo-full.png`
+- `public/brand/shield.webp`
+- `public/brand/og-1200x630.jpg`
+- `public/images/install-*.jpg` and before/after photos
+
+Keep filenames the same so components do not need to change.
