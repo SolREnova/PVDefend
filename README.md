@@ -28,6 +28,16 @@ npm run build
 npm start
 ```
 
+The app listens on `0.0.0.0:3000` so Cloud Agent port forwarding and Vercel both work.
+
+## GitHub + Vercel preview
+
+1. Create an empty GitHub repository (for example `pvdefend`).
+2. Push this branch, then import the repo in [Vercel](https://vercel.com/new) as a Next.js project.
+3. Set `NEXT_PUBLIC_SITE_URL` to the Vercel URL (and later to the real domain).
+
+Framework preset: **Next.js**. Root directory: repository root. Build command: `next build`.
+
 Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_DOMAIN` to the live domain before launch.
 
 ## Leads
