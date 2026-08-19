@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { counties, locationPath, towns } from "@/lib/locations";
-import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { TrackLink } from "@/components/TrackLink";
+import { LeadForm } from "@/components/LeadForm";
+import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { counties, locationPath, towns } from "@/lib/locations";
+import { pageMetadata, jsonLdGraph, breadcrumbJsonLd } from "@/lib/seo";
+import { ctas } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Areas", path: "/areas/" },
+  { name: "Areas we cover", path: "/areas/" },
 ];
 
 export const metadata: Metadata = pageMetadata({
@@ -16,38 +20,86 @@ export const metadata: Metadata = pageMetadata({
   path: "/areas/",
 });
 
-export default function Page() {
+export default function AreasPage() {
   return (
     <>
-      <PageHero
-        kicker="Expandable coverage"
-        title="Areas we cover"
-        intro="Primary work is Southend and Essex. The site is structured so county and town pages can be added as coverage grows — without rebuilding the architecture."
-        crumbs={crumbs}
-      />
-      <section className="section section-paper">
-        <div className="wrap grid-2">
-          {counties.map((county) => (
-            <article key={county.slug} className="card">
-              <p className="badge">{county.status === "primary" ? "Primary area" : "By arrangement"}</p>
-              <h2 style={{ marginTop: "0.8rem" }}>{county.name}</h2>
-              <p>{county.summary}</p>
-              <Link href={`/areas/${county.slug}/`}>Open {county.name} page</Link>
-            </article>
-          ))}
+      <JsonLd data={jsonLdGraph([breadcrumbJsonLd(crumbs)])} />
+
+      <section className="page-hero">
+        <div className="wrap">
+          <Breadcrumbs items={crumbs} />
+          <p className="kicker">Local &amp; expanding</p>
+          <h1>Areas we cover</h1>
+          <p className="lead">
+            Based in Southend-on-Sea, working across Essex. Expanding into East London, Kent and
+            Hertfordshire. Send your postcode — we will give you an honest yes or no.
+          </p>
         </div>
       </section>
-      <section className="section section-white">
+
+      {/* County overview */}
+      <section className="section section-paper">
         <div className="wrap">
-          <h2>Town pages already live</h2>
-          <div className="grid-3" style={{ marginTop: "1rem" }}>
+          <h2>Coverage by county</h2>
+          <div className="grid-2" style={{ marginTop: "1.2rem" }}>
+            {counties.map((county) => (
+              <article key={county.slug} className="card">
+                <p className="badge">
+                  {county.status === "primary" ? "Primary area" : "By arrangement"}
+                </p>
+                <h3 style={{ marginTop: "0.8rem" }}>{county.name}</h3>
+                <p>{county.summary}</p>
+                <Link href={`/areas/${county.slug}/`}>
+                  {county.name} coverage details
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Town links */}
+      <section className="section section-dark">
+        <div className="wrap">
+          <h2>Town pages</h2>
+          <p>
+            Each page includes local context, typical roof types and what bird activity looks like
+            in that area. Not just thin duplicate pages.
+          </p>
+          <div className="grid-3" style={{ marginTop: "1.2rem" }}>
             {towns.map((town) => (
-              <Link key={town.slug} href={locationPath(town.slug)} className="card">
+              <Link key={town.slug} href={locationPath(town.slug)} className="card-dark">
                 <h3>{town.name}</h3>
-                <p>Solar panel bird proofing in {town.name}.</p>
+                <p>{town.countyName}</p>
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Not in the list? */}
+      <section className="section section-paper">
+        <div className="wrap grid-2">
+          <div>
+            <h2>Not sure if we cover your area?</h2>
+            <p>
+              Send your postcode and we will tell you honestly whether we can attend. We would
+              rather decline a long journey than take a booking we cannot deliver properly.
+            </p>
+            <p>
+              We are adding new town pages as coverage expands. If you are in a neighbouring county
+              — Kent, Hertfordshire, Middlesex, Suffolk — ask and we will confirm.
+            </p>
+            <TrackLink
+              href={ctas.primary.href}
+              className="btn btn-gold"
+              event="free_check_click"
+              extra={{ location: "areas_cta" }}
+            >
+              Check your postcode
+            </TrackLink>
+          </div>
+          <LeadForm heading="Check if we cover your postcode" source="areas" />
         </div>
       </section>
     </>
