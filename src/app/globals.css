@@ -426,10 +426,13 @@ summary:focus-visible {
   font-size: 1.55rem;
   letter-spacing: 0.04em;
   font-style: italic;
+  color: var(--white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .brand-name span {
   color: var(--gold);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .brand-desc {
