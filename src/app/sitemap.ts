@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pages = [
     "/",
+    "/why-bird-protection/",
     "/solar-panel-bird-protection/",
     "/pigeon-proofing-solar-panels/",
     "/bird-proofing-solar-panels/",
@@ -35,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.url}${path === "/" ? "/" : path}`,
     lastModified: now,
     changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path.includes("solar-roof-check") || path.includes("prices") ? 0.9 : 0.7,
+    priority:
+      path === "/"
+        ? 1
+        : path.includes("why-bird-protection") ||
+          path.includes("solar-roof-check") ||
+          path.includes("prices")
+        ? 0.9
+        : 0.7,
   }));
 }
