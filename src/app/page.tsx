@@ -107,6 +107,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── PVDEFEND VS REPAIR COSTS ─────────────────────────────── */}
+      <section className="section section-charcoal">
+        <div className="wrap">
+          <div className="cost-compare">
+            <div className="cost-pvdefend">
+              <p className="cost-label">PVDEFEND bird-proofing</p>
+              <p className="cost-price">From £350</p>
+              <p className="cost-sub">Fully installed. One-off cost. Protects the array for years.</p>
+            </div>
+            <div className="cost-repairs">
+              <p className="cost-label" style={{ color: "var(--red)" }}>Typical repair costs</p>
+              <div className="cost-repair-rows">
+                <div className="cost-repair-row">
+                  <span>Gutter repair</span>
+                  <span className="cost-repair-amount">£200–£600+</span>
+                </div>
+                <div className="cost-repair-row">
+                  <span>Roof / tile repair</span>
+                  <span className="cost-repair-amount">£400–£1,500+</span>
+                </div>
+                <div className="cost-repair-row">
+                  <span>Inverter / wiring fault</span>
+                  <span className="cost-repair-amount">£500–£2,000+</span>
+                </div>
+              </div>
+              <p className="cost-disclaimer">
+                Insurance usually excludes wildlife damage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── THREE CARDS ──────────────────────────────────────────── */}
       <section className="section section-paper">
         <div className="wrap">
